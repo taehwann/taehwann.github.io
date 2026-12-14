@@ -1,0 +1,32 @@
+<div markdown="0">
+  <figure class="opening-pair">
+    <div class="pair">
+      <div>
+        <img
+          width="960"
+          height="610"
+          id="hero-original"
+          alt="Original Wyvern in flight, shown in blue as the reference pose"
+          src="{{ '/assets/img/posts/quaternion_quantization/hero-original.png' | relative_url }}"
+        >
+        <div>Original · 128 bits</div>
+      </div>
+      <div>
+        <img
+          width="960"
+          height="610"
+          id="hero-packed"
+          alt="The same flight pose with 32-bit rotations, colored by how far the surface moved"
+          src="{{ '/assets/img/posts/quaternion_quantization/hero-packed.png' | relative_url }}"
+        >
+        <div>Smallest Three · 32 bits</div>
+      </div>
+    </div>
+    <div class="key"><span>No error</span><i></i><span>Largest error in this frame</span></div>
+    <figcaption>
+      Both poses show the same instant in flight. The original is the blue reference. Red marks the largest position error in this frame (0.01218
+      scene units). This close-up color scale highlights small differences without magnifying the motion. The interactive comparison below uses a
+      wider, fixed scale.
+    </figcaption>
+  </figure>
+</div>

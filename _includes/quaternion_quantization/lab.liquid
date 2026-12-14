@@ -1,0 +1,141 @@
+<div markdown="0">
+  <section id="lab" aria-label="Interactive animation laboratory">
+    <div class="bar">
+      <button type="button" id="openGlb" aria-describedby="glbHelp">Open GLB</button>
+      <input type="file" id="glbFile" accept=".glb,model/gltf-binary" hidden>
+      <button type="button" id="showFrames" hidden>Recorded frames</button>
+      <div class="switch"><button id="simple" aria-pressed="true">Simple</button><button id="advanced" aria-pressed="false">Advanced</button></div>
+      <span class="tag" id="titleModel">Recorded frames</span>
+      <div class="ghost-controls">
+        <label><input type="checkbox" id="ghost" disabled=""> Original overlay</label
+        ><input type="range" min="0" max="100" value="50" id="opacity" aria-label="Original model opacity" disabled=""
+        ><output id="opacityValue" for="opacity">50%</output>
+      </div>
+    </div>
+
+    <div class="file-info">
+      <p id="glbHelp">Choose an uncompressed GLB with an embedded triangle mesh and a LINEAR rotation animation. Your file stays in this browser.</p>
+      <p id="glbStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div class="stage">
+      <canvas id="scene" aria-label="Animation error visualization. Drag to orbit, scroll to zoom and click to inspect."></canvas>
+      <div class="caption" id="caption"></div>
+      <div class="legend" id="legend">
+        <span id="unit">Vertex error · scene units</span>
+        <div class="ramp"></div>
+        <div><span>0</span><span id="limit"></span></div>
+      </div>
+      <div id="cover">
+        <img
+          id="recordImage"
+          alt="Recorded Wyvern flight heatmap"
+          src="{{ '/assets/img/posts/quaternion_quantization/peak-uniform.png' | relative_url }}"
+        >
+        <div class="key"><span>Vertex error · scene units</span><span>0</span><i></i><span>0.22</span></div>
+        <div class="switch" id="recordTime"><button id="opening">0 s</button><button id="peak">0.967 s</button></div>
+        <div class="switch" id="recordMethod"><button id="directRecord">Direct XYZW</button><button id="smallestRecord">Smallest Three</button></div>
+        <div class="switch" id="recordBits"><button id="bits24">24 bits</button><button id="bits32">32 bits</button></div>
+        <p id="recordStats" aria-live="polite"></p>
+        <p class="note" id="message">Recorded Wyvern flight. Compare the same two frames at each bit budget.</p>
+      </div>
+    </div>
+    <fieldset id="controls" disabled="">
+      <div class="playback-row">
+        <button id="play">Pause</button><button id="prev" aria-label="Previous frame">◀</button><button id="next" aria-label="Next frame">▶</button
+        ><input type="range" id="time" min="0" step="any" value="0" aria-label="Playback time"><output id="clock"></output
+        ><select id="speed" aria-label="Speed">
+          <option>0.25×</option>
+          <option>0.5×</option>
+          <option selected="">1×</option>
+          <option>2×</option></select
+        ><button id="reset">Fit</button>
+      </div>
+      <div class="toolbar">
+        <label>Animation<select id="clip"></select></label>
+        <label>Codec<select id="codec"></select></label>
+        <label
+          ><span id="bitsLabel">Bits / key</span
+          ><select id="bits"></select
+        ></label>
+      </div>
+      <p id="heatmapPolicy" class="note" style="padding: 0 20px 12px">
+        The heatmap shows the current frame. The same color scale applies across frames, methods, and bit budgets.
+      </p>
+      <div id="payload"></div>
+      <div id="expert" hidden="">
+        <details id="displayOptions">
+          <summary>Display options</summary>
+          <div class="toolbar">
+            <label
+              ><span id="maxLabel">Red threshold (scene units)</span
+              ><input id="max" type="number" min="0.0000001" step="any" value="0.22" aria-describedby="maxHelp"
+            ></label>
+            <label
+              >Magnify displacement<select id="amp" aria-describedby="ampHelp">
+                <option>1×</option>
+                <option>10×</option>
+                <option>100×</option>
+                <option>1000×</option>
+              </select></label
+            ><label
+              >Samples / s<select id="fps">
+                <option>30</option>
+                <option>60</option>
+                <option>120</option>
+              </select></label
+            >
+          </div>
+          <p class="note" id="maxHelp">
+            <strong>Red threshold</strong> sets the upper end of the color scale. Lower it to see small errors or raise it if most of the surface is
+            red. Keep the same threshold when comparing codecs.
+          </p>
+          <p class="note" id="ampHelp">
+            <strong>Magnify displacement</strong> makes small differences easier to see. At 1× you see the decoded pose. At 10× a vertex error of
+            0.002 units appears as 0.02 units. The original overlay stays in place. Colors and measurements always use the true error of 0.002.
+          </p>
+        </details>
+        <p id="tiers" class="note" style="padding: 0 20px; color: #204fa7" hidden=""></p>
+        <details open="">
+          <summary>Inspect the pose</summary>
+          <div class="toolbar">
+            <label>Joint<select id="bone"></select></label>
+            <div class="actions">
+              <button id="worstBone">Worst bone in current frame</button>
+              <button id="worstVertex">Worst vertex in current frame</button>
+              <button id="worstBoneClip">Worst bone in clip</button>
+              <button id="worstVertexClip">Worst vertex in clip</button>
+            </div>
+          </div>
+          <p class="note">
+            Click the surface to inspect a vertex or select a joint from the list. <strong>Worst bone</strong> finds the largest local rotation error.
+            <strong>Worst vertex</strong> finds the largest position error.
+          </p>
+          <p class="note">
+            <strong>Current frame</strong> pauses at the displayed pose. <strong>In clip</strong> searches the full animation at the selected sampling
+            rate and jumps to the first sampled peak.
+          </p>
+          <p class="note">
+            World angles include ancestor rotations but exclude scale and shear. Joint offsets measure the distance between joint origins. P95 and P99
+            are the smallest values that cover at least 95% and 99% of the errors, respectively, when sorted from lowest to highest.
+          </p>
+          <div id="inspect"></div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Current frame</th>
+                  <th>Mean</th>
+                  <th>RMS</th>
+                  <th>P95</th>
+                  <th>P99</th>
+                  <th>Max</th>
+                </tr>
+              </thead>
+              <tbody id="metrics"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </fieldset>
+  </section>
+</div>

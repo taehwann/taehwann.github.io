@@ -1,0 +1,88 @@
+<div markdown="0">
+  <div class="wide">
+    <div id="precisionStudy" class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Bits / key</th>
+            <th>Packed bytes</th>
+            <th>Saved</th>
+            <th>Mean °</th>
+            <th>Max °</th>
+            <th>Vertex RMS</th>
+            <th>Vertex max</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>128 · Original</td>
+            <td>3,069,472</td>
+            <td>0%</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>16</td>
+            <td>383,684</td>
+            <td>87.5%</td>
+            <td>3.703</td>
+            <td>10.07</td>
+            <td>0.1938</td>
+            <td>1.992</td>
+          </tr>
+          <tr>
+            <td>24</td>
+            <td>575,526</td>
+            <td>81.25%</td>
+            <td>0.5286</td>
+            <td>1.382</td>
+            <td>0.03331</td>
+            <td>0.2223</td>
+          </tr>
+          <tr>
+            <td>32</td>
+            <td>767,368</td>
+            <td>75%</td>
+            <td>0.07443</td>
+            <td>0.1988</td>
+            <td>0.004383</td>
+            <td>0.03725</td>
+          </tr>
+          <tr>
+            <td>40</td>
+            <td>959,210</td>
+            <td>68.75%</td>
+            <td>0.01366</td>
+            <td>0.03306</td>
+            <td>0.0007684</td>
+            <td>0.006527</td>
+          </tr>
+          <tr>
+            <td>48</td>
+            <td>1,151,052</td>
+            <td>62.5%</td>
+            <td>0.002518</td>
+            <td>0.006254</td>
+            <td>0.0001416</td>
+            <td>0.0009523</td>
+          </tr>
+          <tr>
+            <td>64</td>
+            <td>1,534,736</td>
+            <td>50%</td>
+            <td>0.00005334</td>
+            <td>0.0001327</td>
+            <td>0.000003753</td>
+            <td>0.00002215</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      Savings compare packed rotation bytes with the original 16 bytes per key. Angles are in degrees per stored key. Vertex errors are distances in
+      arbitrary scene units across 1,009 sampled poses. Each maximum is the largest value we observed.
+    </p>
+  </div>
+</div>

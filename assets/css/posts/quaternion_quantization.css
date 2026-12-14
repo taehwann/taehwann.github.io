@@ -1,0 +1,803 @@
+.quaternion_quantization-post * {
+  box-sizing: border-box;
+}
+.quaternion_quantization-post .playback-row,
+.quaternion_quantization-post .toolbar,
+.quaternion_quantization-post .bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.quaternion_quantization-post .tag,
+.quaternion_quantization-post th,
+.quaternion_quantization-post output {
+  font:
+    600 12px/1.5 Consolas,
+    monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.quaternion_quantization-post #lab {
+  background: white;
+  border: 1px solid #ced6da;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px #21395e08;
+}
+.quaternion_quantization-post #openGlb {
+  color: white;
+  background: #204fa7;
+  border-color: #204fa7;
+}
+.quaternion_quantization-post .file-info {
+  padding: 0 20px 12px;
+  font: 14px/1.5 system-ui;
+}
+.quaternion_quantization-post .file-info p {
+  margin: 0;
+  color: #415366;
+  overflow-wrap: anywhere;
+}
+.quaternion_quantization-post #glbStatus:not(:empty) {
+  margin-top: 6px;
+  font-weight: 600;
+}
+.quaternion_quantization-post #glbStatus.error {
+  color: #a12a19;
+}
+.quaternion_quantization-post .bar,
+.quaternion_quantization-post .toolbar,
+.quaternion_quantization-post .playback-row {
+  padding: 14px 20px;
+  flex-wrap: wrap;
+}
+.quaternion_quantization-post .bar {
+  justify-content: space-between;
+}
+.quaternion_quantization-post .tag {
+  color: #245ac0;
+}
+.quaternion_quantization-post .tag:before {
+  content: "";
+  display: inline-block;
+  background: #245ac0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 9px;
+}
+.quaternion_quantization-post button,
+.quaternion_quantization-post select {
+  font: 500 14px system-ui;
+  cursor: pointer;
+  color: inherit;
+  padding: 8px 12px;
+  background: white;
+  border: 1px solid #c8d2da;
+  border-radius: 7px;
+}
+.quaternion_quantization-post button:hover,
+.quaternion_quantization-post select:hover {
+  border-color: #245ac0;
+}
+.quaternion_quantization-post #play {
+  background: #204fa7;
+  color: white;
+  border: none;
+}
+.quaternion_quantization-post .stage {
+  position: relative;
+  background-color: #eef3f8;
+  background-image: linear-gradient(#cedbe655 1px, transparent 1px), linear-gradient(90deg, #cedbe655 1px, transparent 1px);
+  background-size: 32px 32px;
+  border-block: 1px solid #d9e0e7;
+}
+.quaternion_quantization-post canvas {
+  display: block;
+  width: 100%;
+  height: clamp(330px, 37vw, 470px);
+  touch-action: none;
+  cursor: grab;
+}
+.quaternion_quantization-post .caption,
+.quaternion_quantization-post .legend {
+  position: absolute;
+  font:
+    13px Consolas,
+    monospace;
+  pointer-events: none;
+  background: #eef3f8dc;
+  padding: 5px 9px;
+  border-radius: 5px;
+}
+.quaternion_quantization-post .caption {
+  top: 12px;
+  left: 12px;
+}
+.quaternion_quantization-post .legend {
+  bottom: 12px;
+  right: 12px;
+}
+.quaternion_quantization-post .ramp {
+  height: 7px;
+  background: linear-gradient(90deg, #1947cb, #0dc6fa, #21cc8e, #ffdc38, #e32d27);
+  margin: 5px 0;
+}
+.quaternion_quantization-post .legend div:last-child {
+  display: flex;
+  justify-content: space-between;
+}
+.quaternion_quantization-post .toolbar label {
+  display: grid;
+  gap: 4px;
+  flex: auto;
+  font-size: 13px;
+  color: #415263;
+}
+.quaternion_quantization-post select {
+  color: #192732;
+}
+.quaternion_quantization-post .toolbar,
+.quaternion_quantization-post .playback-row {
+  border-top: 1px solid #e0e5e7;
+}
+.quaternion_quantization-post .playback-row {
+  gap: 8px;
+}
+.quaternion_quantization-post input[type="range"] {
+  flex: 1;
+  min-width: 75px;
+  accent-color: #245ac0;
+}
+.quaternion_quantization-post output {
+  min-width: 65px;
+  text-align: center;
+}
+.quaternion_quantization-post .note {
+  font-size: 14px;
+  color: #526274;
+}
+.quaternion_quantization-post summary {
+  cursor: pointer;
+  color: #245ac0;
+}
+.quaternion_quantization-post table {
+  border-collapse: collapse;
+  width: 100%;
+  font: 14px/1.6 system-ui;
+  font-variant-numeric: tabular-nums;
+}
+.quaternion_quantization-post th,
+.quaternion_quantization-post td {
+  text-align: right;
+  padding: 10px 6px;
+  border-bottom: 1px solid #d3dbe0;
+}
+.quaternion_quantization-post th:first-child,
+.quaternion_quantization-post td:first-child {
+  text-align: left;
+}
+.quaternion_quantization-post th {
+  color: #526274;
+}
+.quaternion_quantization-post .scroll {
+  overflow: auto;
+}
+.quaternion_quantization-post .note {
+  font-family: system-ui;
+}
+@media (max-width: 680px) {
+  .quaternion_quantization-post .playback-row,
+  .quaternion_quantization-post .bar,
+  .quaternion_quantization-post .toolbar {
+    padding: 10px;
+    gap: 7px;
+  }
+  .quaternion_quantization-post .toolbar label {
+    width: 46%;
+  }
+  .quaternion_quantization-post select {
+    padding: 7px 4px;
+    max-width: 100%;
+  }
+  .quaternion_quantization-post .playback-row select {
+    width: 58px;
+  }
+  .quaternion_quantization-post .playback-row button {
+    padding: 8px;
+  }
+  .quaternion_quantization-post .caption {
+    font-size: 11px;
+  }
+  .quaternion_quantization-post .legend {
+    font-size: 11px;
+  }
+}
+.quaternion_quantization-post fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.quaternion_quantization-post #lab details {
+  padding: 12px 20px;
+  border-top: 1px solid #dce3e7;
+}
+.quaternion_quantization-post #lab details .toolbar {
+  padding-inline: 0;
+  border: none;
+}
+.quaternion_quantization-post #lab .note {
+  margin: 6px 0;
+}
+.quaternion_quantization-post #lab input[type="number"] {
+  width: 110px;
+  padding: 8px;
+  border: 1px solid #cad3de;
+  border-radius: 6px;
+}
+.quaternion_quantization-post #cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: 20px;
+  background: #edf3fa;
+}
+.quaternion_quantization-post [hidden] {
+  display: none !important;
+}
+.quaternion_quantization-post #cover strong {
+  font: 32px Georgia;
+}
+.quaternion_quantization-post #cover p {
+  max-width: 430px;
+}
+.quaternion_quantization-post #caption {
+  max-width: 88%;
+  font-size: 12px;
+}
+.quaternion_quantization-post #inspect {
+  overflow-wrap: anywhere;
+}
+.quaternion_quantization-post #inspect {
+  padding: 10px;
+  background: #f1f5fa;
+  white-space: pre-wrap;
+  font:
+    13px/1.7 Consolas,
+    monospace;
+}
+.quaternion_quantization-post #lab .bar {
+  padding-block: 10px;
+}
+.quaternion_quantization-post table {
+  white-space: nowrap;
+}
+.quaternion_quantization-post details {
+  margin: 15px 0;
+}
+.quaternion_quantization-post .scroll {
+  margin: 16px 0;
+}
+.quaternion_quantization-post #lab .actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1 1 450px;
+  min-width: 0;
+}
+.quaternion_quantization-post #bone {
+  max-width: 210px;
+}
+.quaternion_quantization-post #legend {
+  min-width: 180px;
+}
+.quaternion_quantization-post #limit {
+  text-align: right;
+}
+.quaternion_quantization-post #play {
+  min-width: 60px;
+}
+@media (max-width: 680px) {
+  .quaternion_quantization-post #lab details {
+    padding: 10px;
+  }
+  .quaternion_quantization-post #lab .bar {
+    gap: 3px;
+  }
+  .quaternion_quantization-post #bone {
+    max-width: 100%;
+  }
+  .quaternion_quantization-post .playback-row {
+    flex-wrap: wrap;
+  }
+  .quaternion_quantization-post .playback-row #time {
+    min-width: 80px;
+  }
+  .quaternion_quantization-post #lab .toolbar label {
+    min-width: 0;
+  }
+  .quaternion_quantization-post #lab .toolbar select {
+    width: 100%;
+  }
+  .quaternion_quantization-post #lab .caption {
+    left: 4px;
+    top: 4px;
+  }
+  .quaternion_quantization-post #lab #legend {
+    bottom: 5px;
+    right: 5px;
+  }
+}
+.quaternion_quantization-post .ghost-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.quaternion_quantization-post .ghost-controls label {
+  cursor: pointer;
+}
+.quaternion_quantization-post #opacity {
+  width: 110px;
+}
+.quaternion_quantization-post #opacityValue {
+  min-width: 38px;
+}
+.quaternion_quantization-post #titleModel {
+  overflow-wrap: anywhere;
+}
+.quaternion_quantization-post figure {
+  margin: 24px 0;
+}
+.quaternion_quantization-post .opening-pair {
+  margin: 0;
+}
+.quaternion_quantization-post .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: #cdd9df;
+}
+.quaternion_quantization-post .pair > div {
+  position: relative;
+  min-width: 0;
+  background: linear-gradient(165deg, #f0f5f7, #e4edf5);
+}
+.quaternion_quantization-post .pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: clamp(250px, 35vh, 370px);
+  object-fit: contain;
+}
+.quaternion_quantization-post .pair div div {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  font: 600 13px system-ui;
+  color: #304457;
+}
+.quaternion_quantization-post .key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 0;
+  font:
+    12px/1.4 Consolas,
+    monospace;
+  color: #374d62;
+}
+.quaternion_quantization-post .key i {
+  width: 150px;
+  height: 7px;
+  background: linear-gradient(90deg, #1947cb, #0dc6fa, #21cc8e, #ffdc38, #e32d27);
+}
+.quaternion_quantization-post figcaption,
+.quaternion_quantization-post #payload {
+  font: 15px/1.5 system-ui;
+  color: #415366;
+}
+.quaternion_quantization-post .opening-pair figcaption {
+  max-width: 800px;
+  margin: 3px auto 16px;
+  text-align: center;
+}
+.quaternion_quantization-post details {
+  border-top: 1px solid #cbd6db;
+  padding: 13px 0 0;
+  font-size: 17px;
+}
+.quaternion_quantization-post summary {
+  font: 500 16px/1.55 system-ui;
+}
+.quaternion_quantization-post details {
+  scroll-margin: 18px;
+}
+.quaternion_quantization-post .demo {
+  background: #eff4f7;
+  border-block: 1px solid #d7e1e7;
+  padding: 18px 22px;
+  margin: 28px 0;
+}
+.quaternion_quantization-post .demo figcaption {
+  font: 500 17px/1.4 system-ui;
+  color: #203f60;
+  margin-bottom: 10px;
+}
+.quaternion_quantization-post .demo label {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font: 14px system-ui;
+  margin-top: 12px;
+}
+.quaternion_quantization-post .demo output {
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #1f56a0;
+}
+.quaternion_quantization-post .sketch svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+  font: 17px system-ui;
+}
+.quaternion_quantization-post .sketch p {
+  font: 15px/1.5 system-ui;
+  color: #394c5a;
+  margin: 12px 0;
+}
+.quaternion_quantization-post .sketch b {
+  color: #2057b2;
+}
+.quaternion_quantization-post .sketch strong {
+  color: #b94b20;
+}
+.quaternion_quantization-post .pairs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+  font-size: 15px;
+  gap: 8px;
+}
+.quaternion_quantization-post .vectors {
+  font:
+    15px/1.7 Consolas,
+    monospace;
+  white-space: pre;
+  overflow: auto;
+}
+.quaternion_quantization-post .layout {
+  overflow: auto;
+}
+.quaternion_quantization-post .bitrow,
+.quaternion_quantization-post .fields {
+  display: flex;
+  gap: 3px;
+  font:
+    13px/2 Consolas,
+    monospace;
+}
+.quaternion_quantization-post .bitrow span {
+  display: flex;
+  justify-content: space-around;
+  min-width: max-content;
+  padding: 0 3px;
+}
+.quaternion_quantization-post .bitrow i {
+  font-style: normal;
+}
+.quaternion_quantization-post .fields {
+  flex-wrap: wrap;
+}
+.quaternion_quantization-post .fields span {
+  padding: 0 9px;
+}
+.quaternion_quantization-post :is(.fields, .bitrow) span {
+  background: #ccd9e6;
+}
+.quaternion_quantization-post :is(.fields, .bitrow) span:nth-child(2) {
+  background: #b2ccfa;
+}
+.quaternion_quantization-post :is(.fields, .bitrow) span:nth-child(3) {
+  background: #a8e0d5;
+}
+.quaternion_quantization-post :is(.fields, .bitrow) span:nth-child(4) {
+  background: #ffdcad;
+}
+.quaternion_quantization-post :is(.fields, .bitrow) span:nth-child(5) {
+  background: #fff;
+}
+.quaternion_quantization-post .switch {
+  display: flex;
+  gap: 3px;
+  background: #edf2f6;
+  padding: 3px;
+  border-radius: 8px;
+}
+.quaternion_quantization-post .switch button {
+  background: none;
+  border: none;
+  padding: 6px 12px;
+}
+.quaternion_quantization-post .switch button[aria-pressed="true"] {
+  background: #234f97;
+  color: white;
+}
+.quaternion_quantization-post #payload {
+  padding: 10px 20px 16px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.quaternion_quantization-post #heatmapPolicy {
+  font-size: 13px;
+}
+.quaternion_quantization-post #cover img {
+  height: 140px;
+  max-width: 100%;
+  object-fit: contain;
+}
+.quaternion_quantization-post #cover p {
+  margin: 4px 0 12px;
+}
+.quaternion_quantization-post #cover strong {
+  font-size: 22px;
+}
+.quaternion_quantization-post #lab .bar {
+  flex-wrap: wrap;
+}
+.quaternion_quantization-post #rmsFigure {
+  font: 14px/1.45 system-ui;
+}
+.quaternion_quantization-post .rmsPlot {
+  display: grid;
+  grid-template-columns: 75px minmax(80px, 1fr) 92px;
+  gap: 4px 12px;
+  align-items: center;
+}
+.quaternion_quantization-post .rmsPlot i {
+  height: 10px;
+  display: block;
+}
+.quaternion_quantization-post .rmsPlot strong {
+  grid-row: span 2;
+  font-weight: 500;
+}
+.quaternion_quantization-post .rmsPlot span {
+  font:
+    13px Consolas,
+    monospace;
+}
+.quaternion_quantization-post .rmsPlot span:nth-of-type(2n) {
+  margin-bottom: 10px;
+}
+.quaternion_quantization-post .rmsPlot i:nth-of-type(2n) {
+  margin-bottom: 10px;
+}
+.quaternion_quantization-post .rmsLegend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin: 16px 0;
+}
+.quaternion_quantization-post .rmsLegend b {
+  font-weight: 500;
+}
+.quaternion_quantization-post .rmsLegend i {
+  display: inline-block;
+  width: 12px;
+  height: 10px;
+  margin-right: 5px;
+}
+@media (max-width: 700px) {
+  .quaternion_quantization-post .pair div div {
+    position: static;
+    padding: 4px 6px 9px;
+    text-align: center;
+    font-size: 12px;
+  }
+  .quaternion_quantization-post .pair img {
+    max-height: 170px;
+  }
+  .quaternion_quantization-post .key {
+    gap: 6px;
+    font-size: 10px;
+  }
+  .quaternion_quantization-post .key i {
+    width: 22vw;
+  }
+  .quaternion_quantization-post .opening-pair figcaption,
+  .quaternion_quantization-post figcaption {
+    font-size: 13px;
+    text-align: left;
+  }
+  .quaternion_quantization-post .demo {
+    padding: 14px;
+  }
+  .quaternion_quantization-post .demo label {
+    gap: 6px;
+  }
+  .quaternion_quantization-post .demo svg {
+    font-size: 20px;
+  }
+  .quaternion_quantization-post .pairs {
+    font-size: 13px;
+  }
+  .quaternion_quantization-post .vectors {
+    font-size: 11px;
+  }
+  .quaternion_quantization-post .switch button {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  .quaternion_quantization-post #cover img {
+    height: 95px;
+  }
+  .quaternion_quantization-post #lab .bar {
+    gap: 8px;
+  }
+  .quaternion_quantization-post .rmsPlot {
+    grid-template-columns: 55px minmax(50px, 1fr) 70px;
+    gap: 4px;
+  }
+}
+.quaternion_quantization-post .amplified {
+  color: #842a0a;
+  background: #ffebc7;
+  font-weight: 700;
+}
+.quaternion_quantization-post #lab:has(#controls:disabled) .bar .switch,
+.quaternion_quantization-post #lab:has(#controls:disabled) .ghost-controls,
+.quaternion_quantization-post #controls:disabled {
+  display: none;
+}
+.quaternion_quantization-post #lab:has(#controls:disabled) .stage {
+  min-height: 585px;
+}
+.quaternion_quantization-post #lab #cover {
+  padding: 12px;
+  gap: 5px;
+  align-content: center;
+  justify-items: center;
+}
+.quaternion_quantization-post #lab #cover img {
+  height: clamp(150px, 26vw, 290px);
+  width: 100%;
+  object-fit: contain;
+}
+.quaternion_quantization-post #lab #cover p {
+  max-width: 510px;
+  font-size: 14px;
+  margin: 4px auto;
+}
+.quaternion_quantization-post #lab #cover .key {
+  padding: 0 0 8px;
+}
+.quaternion_quantization-post #recordStats {
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .quaternion_quantization-post #lab:has(#controls:disabled) .stage {
+    min-height: 480px;
+  }
+}
+
+.quaternion_quantization-post .resultsPair .frameBox {
+  position: relative;
+  inset: auto;
+  padding: 0;
+}
+.quaternion_quantization-post .resultsPair .frameBox img {
+  max-height: none;
+}
+.quaternion_quantization-post .pin {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.quaternion_quantization-post .chainRow {
+  display: grid;
+  grid-template-columns: 6em repeat(4, 1fr) 5em;
+  gap: 4px;
+  align-items: center;
+  margin: 12px 0;
+  font: 15px system-ui;
+}
+.quaternion_quantization-post .chainRow span + span::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 3px;
+  left: -8px;
+  top: calc(50% - 1.5px);
+  background: #7290ae;
+}
+.quaternion_quantization-post .chainRow span {
+  position: relative;
+  text-align: center;
+  padding: 8px 0;
+  color: #163556;
+  background: #c7def6;
+  border-radius: 18px;
+}
+.quaternion_quantization-post .chainRow .width32 {
+  background: #2057b2;
+  color: white;
+}
+.quaternion_quantization-post .chainRow .width16 {
+  background: #e3ebef;
+}
+.quaternion_quantization-post .chainRow b:last-child {
+  text-align: right;
+}
+.quaternion_quantization-post #precisionStudy tr:nth-child(4) {
+  background: #e6f1fc;
+  font-weight: 600;
+}
+@media (max-width: 700px) {
+  .quaternion_quantization-post .chainRow {
+    font-size: 12px;
+    grid-template-columns: 5em repeat(4, 1fr) 4em;
+  }
+  .quaternion_quantization-post .resultsPair .frameBox {
+    padding: 0;
+  }
+}
+
+.quaternion_quantization-post .equation {
+  margin: 1em 0;
+  text-align: center;
+  font-size: min(1em, 4.65vw);
+}
+
+.quaternion_quantization-post #clock {
+  text-transform: none;
+}
+
+.quaternion_quantization-post .wide {
+  margin: 1.75rem 0;
+}
+.quaternion_quantization-post #lab,
+.quaternion_quantization-post .demo,
+.quaternion_quantization-post .demo code,
+.quaternion_quantization-post #precisionStudy tr:nth-child(4) {
+  color: #192732;
+}
+.quaternion_quantization-post .demo code {
+  background: transparent;
+}
+.quaternion_quantization-post .key,
+.quaternion_quantization-post figcaption,
+.quaternion_quantization-post th,
+.quaternion_quantization-post .note {
+  color: var(--global-text-color-light);
+}
+.quaternion_quantization-post #lab :is(.note, th, .key),
+.quaternion_quantization-post .demo .note {
+  color: #415366;
+}
+.quaternion_quantization-post .demo input[type="range"] {
+  width: 100%;
+}
+.quaternion_quantization-post .scroll {
+  max-width: 100%;
+}
+.quaternion_quantization-post .frameBox {
+  margin: 0;
+}
+.quaternion_quantization-post details summary {
+  color: var(--global-theme-color);
+}
+.quaternion_quantization-post #lab summary {
+  color: #245ac0;
+}
