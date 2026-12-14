@@ -23,7 +23,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/projects/";
           },
-        },{id: "post-how-to-build-and-balance-slot-machine-mechanics-rtp-amp-variance",
+        },{id: "post-how-many-bits-does-a-rotation-really-need",
+        
+          title: "How many bits does a rotation really need?",
+        
+        description: "Compare Direct XYZW and Smallest Three, then see how adaptive bit allocation affects the motion of an animated Wyvern.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/quaternion_quantization/";
+          
+        },
+      },{id: "post-how-to-build-and-balance-slot-machine-mechanics-rtp-amp-variance",
         
           title: "How to Build and Balance Slot Machine Mechanics (RTP &amp; Variance)",
         
