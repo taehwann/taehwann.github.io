@@ -23,9 +23,9 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/projects/";
           },
-        },{id: "post-how-many-bits-does-a-rotation-really-need",
+        },{id: "post-quaternion-compression-for-skeletal-animation",
         
-          title: "How many bits does a rotation really need?",
+          title: "Quaternion Compression for Skeletal Animation",
         
         description: "Compare Direct XYZW and Smallest Three, then see how adaptive bit allocation affects the motion of an animated Wyvern.",
         section: "Posts",
