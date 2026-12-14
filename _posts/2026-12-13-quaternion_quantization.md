@@ -1,9 +1,9 @@
 ---
 layout: post
-title: "How many bits does a rotation really need?"
+title: "Quaternion Compression for Skeletal Animation"
 date: 2026-12-13
 description: Compare Direct XYZW and Smallest Three, then see how adaptive bit allocation affects the motion of an animated Wyvern.
-thumbnail: assets/img/posts/quaternion_quantization/hero-packed.png
+thumbnail: assets/img/posts/quaternion_quantization/thumbnail.gif
 tags: graphics algorithm
 categories: computer-science
 giscus_comments: true
