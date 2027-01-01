@@ -23,7 +23,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/projects/";
           },
-        },{id: "post-quaternion-compression-for-skeletal-animation",
+        },{id: "post-drawing-with-discrete-fourier-transform-dft",
+        
+          title: "Drawing with Discrete Fourier Transform (DFT)",
+        
+        description: "Extract an image contour, derive the discrete Fourier transform, and compare reconstructions using 5 to all coefficients.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/fourier_drawing/";
+          
+        },
+      },{id: "post-quaternion-compression-for-skeletal-animation",
         
           title: "Quaternion Compression for Skeletal Animation",
         
